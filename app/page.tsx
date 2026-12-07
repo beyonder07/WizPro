@@ -89,22 +89,22 @@ export default function HomePage() {
         </div>
 
         {/* Hero Section */}
-        <section className="container mx-auto px-4 py-20 text-center relative z-10">
-          <div className="hero-title">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-orange-600 via-red-600 to-orange-800 dark:from-blue-400 dark:via-purple-400 dark:to-blue-600 bg-clip-text text-transparent transform-gpu">
+        <section className="container mx-auto px-4 py-12 md:py-16 relative z-10">
+          <div className="hero-title text-center">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-orange-600 via-red-600 to-orange-800 dark:from-blue-400 dark:via-purple-400 dark:to-blue-600 bg-clip-text text-transparent transform-gpu">
               AI-Powered Code Review
             </h1>
           </div>
 
-          <div className="hero-subtitle">
-            <p className="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+          <div className="hero-subtitle text-center">
+            <p className="text-lg md:text-2xl text-gray-700 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
               Get instant feedback on your code quality, find bugs, and improve your coding skills with our
               <span className="text-orange-600 dark:text-blue-400 font-semibold"> revolutionary AI technology</span>.
             </p>
           </div>
 
           {/* Enhanced Code Editor Interface */}
-          <div className="max-w-6xl mx-auto relative">
+          <div className="max-w-7xl mx-auto relative text-left">
             <div className="absolute inset-0 bg-gradient-to-r from-orange-400/5 to-red-400/5 dark:from-blue-400/5 dark:to-purple-400/5 rounded-3xl blur-3xl"></div>
             <InteractiveCodeEditor
               onReview={handleReviewCode}
