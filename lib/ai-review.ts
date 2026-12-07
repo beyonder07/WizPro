@@ -71,7 +71,7 @@ Final Note:
 Your mission is to ensure every piece of code follows high standards. Your reviews should empower developers to write better, more efficient, and scalable code while keeping performance, security, and maintainability in mind.
 `
 
-const DEFAULT_MODEL = "gemini-2.5-flash"
+const DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 /**
  * Generates an AI code review using Google Gemini for the submitted snippet.

@@ -53,8 +53,8 @@ npm install
 Create a `.env.local` file in the project root:
 ```env
 GOOGLE_GEMINI_KEY=your-google-gemini-api-key
-# Optional: override default model (gemini-2.5-flash)
-# GEMINI_MODEL=gemini-2.5-flash
+# Optional: override default model (gemini-3.5-flash-lite)
+# GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### 4. **Run Locally**
@@ -73,7 +73,7 @@ Deploy the repository directly on **Vercel** with Root Directory set to `.` (rep
 | Variable            | Required | Description                                      |
 |---------------------|----------|--------------------------------------------------|
 | `GOOGLE_GEMINI_KEY` | Yes      | Google Gemini API Key (or `GEMINI_API_KEY`)      |
-| `GEMINI_MODEL`      | No       | Gemini model name (defaults to `gemini-2.5-flash`) |
+| `GEMINI_MODEL`      | No       | Gemini model name (defaults to `gemini-3.5-flash-lite`) |
 
 ---
 
