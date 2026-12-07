@@ -29,10 +29,10 @@ WiZpro is an AI-powered code review platform that gives you instant feedback on 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend:** Next.js, React, Tailwind CSS
-- **Backend:** Node.js, Express
-- **AI:** Google Gemini API
-- **Deployment:** Vercel (Frontend), Render/Railway (Backend)
+- **Framework:** Next.js 15 (App Router + API Routes monolith)
+- **Frontend:** React 18, Tailwind CSS, GSAP, Radix UI
+- **AI:** Google Gemini API (`@google/generative-ai`)
+- **Deployment:** Single Vercel deployment
 
 ---
 
@@ -44,53 +44,36 @@ git clone https://github.com/beyonder07/WizPro.git
 cd WizPro
 ```
 
-### 2. **Setup Backend**
+### 2. **Install Dependencies**
 ```bash
-cd BackEnd
 npm install
 ```
-- Create a `.env` file in `BackEnd/`:
-  ```env
-  GOOGLE_GEMINI_KEY=your-google-gemini-api-key
-  PORT=5000
-  ```
-- Start the backend:
-  ```bash
-  node server.js
-  ```
 
-### 3. **Setup Frontend**
-```bash
-cd ../Frontend
-npm install
+### 3. **Configure Environment Variables**
+Create a `.env.local` file in the project root:
+```env
+GOOGLE_GEMINI_KEY=your-google-gemini-api-key
+# Optional: override default model (gemini-2.5-flash)
+# GEMINI_MODEL=gemini-2.5-flash
 ```
-- Create a `.env.local` file in `Frontend/`:
-  ```env
-  NEXT_PUBLIC_BACKEND_URL=https://your-backend-url.onrender.com
-  ```
-- Start the frontend:
-  ```bash
-  npm run dev
-  ```
+
+### 4. **Run Locally**
+```bash
+npm run dev
+```
 
 ---
 
 ## 🌐 Deployment
-- **Frontend:** Deployed on [Vercel](https://wiz-pro-g5pc.vercel.app/)
-- **Backend:** Deploy on [Render](https://render.com/) or [Railway](https://railway.app/)
-
-### **Update Environment Variables in Vercel/Render**
-- `NEXT_PUBLIC_BACKEND_URL` (Frontend)
-- `GOOGLE_GEMINI_KEY` (Backend)
+Deploy the repository directly on **Vercel** with Root Directory set to `.` (repository root) and add `GOOGLE_GEMINI_KEY` in Vercel Environment Variables.
 
 ---
 
 ## 📦 Environment Variables
-| Variable                  | Location   | Description                        |
-|--------------------------|------------|------------------------------------|
-| `GOOGLE_GEMINI_KEY`      | Backend    | Google Gemini API Key              |
-| `PORT`                   | Backend    | Backend server port (default 5000) |
-| `NEXT_PUBLIC_BACKEND_URL`| Frontend   | URL of deployed backend API        |
+| Variable            | Required | Description                                      |
+|---------------------|----------|--------------------------------------------------|
+| `GOOGLE_GEMINI_KEY` | Yes      | Google Gemini API Key (or `GEMINI_API_KEY`)      |
+| `GEMINI_MODEL`      | No       | Gemini model name (defaults to `gemini-2.5-flash`) |
 
 ---
 

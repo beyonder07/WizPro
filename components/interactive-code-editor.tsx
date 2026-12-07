@@ -140,12 +140,12 @@ export function InteractiveCodeEditor({ onReview, isReviewing, hasReview, code, 
             <Shield className="w-5 h-5" />
           </div>
           <span className="font-medium relative z-10">AI Review</span>
-          {hasReview && (
+          {hasReview && reviewResult?.score !== undefined && (
             <Badge
               variant="secondary"
               className="ml-auto bg-white text-orange-600 dark:bg-gray-700 dark:text-blue-400 animate-bounce relative z-10"
             >
-              Score: {reviewResult?.score}/100
+              Score: {reviewResult.score}/100
             </Badge>
           )}
         </div>

@@ -45,30 +45,34 @@ export default function HomePage() {
   const [code, setCode] = useState(codeTemplates[language])
   const [hasReview, setHasReview] = useState(false)
   const [isReviewing, setIsReviewing] = useState(false)
-  const [reviewResult, setReviewResult] = useState(null)
+  const [reviewResult, setReviewResult] = useState<string | null>(null)
 
   const handleLanguageChange = (lang: string) => {
     setLanguage(lang)
     setCode(codeTemplates[lang] || "")
   }
 
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
   const handleReviewCode = async () => {
     setIsReviewing(true)
     try {
-      const response = await fetch(`${backendUrl}/ai/get-review`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
+      const response = await fetch("/api/get-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, language }),
       })
-      const data = await response.text(); // Use .text() because backend returns a string
-      setReviewResult(data);
-      setHasReview(true);
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null)
+        throw new Error(errorData?.error || `Review request failed (${response.status}).`)
+      }
+      const data = await response.text()
+      setReviewResult(data)
+      setHasReview(true)
     } catch (error) {
-      setReviewResult('Failed to get review from backend.');
-      setHasReview(true);
+      const message = error instanceof Error ? error.message : "Failed to get review."
+      setReviewResult(`⚠️ **Unable to complete review:** ${message}`)
+      setHasReview(true)
     }
-    setIsReviewing(false);
+    setIsReviewing(false)
   }
 
   return (
